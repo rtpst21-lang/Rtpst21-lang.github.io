@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17131d">
+  <title>ALP&ELP</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <span class="brand">MADE BY SIPRENDISHKA</span>
+      <button class="version" id="version-button" type="button" aria-label="Información de versión">ALPHA 0.2</button>
+    </header>
+
+    <section id="home" class="screen active">
+      <div class="hero">
+        <div class="eyebrow">LET'S DO IT TOGETHER</div>
+        <button class="hero-symbol" id="secret-star" type="button" aria-label="Descubrir un secreto">★</button>
+        <h1 class="main-title">MAKE A<br>HAPPINESS<br>WITH YOU</h1>
+        <p class="subtitle">Creo que debemos recordar...</p>
+      </div>
+      <nav class="main-menu" aria-label="Menú principal">
+        <button class="menu-button primary" data-go="chapter" data-chapter="1">
+          <span class="button-icon">▶</span><span><strong>INICIAR</strong><small>Comenzar nuestra pequeña gran HISTORIA</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="menu-button" data-screen="chapters">
+          <span class="button-icon">▤</span><span><strong>SELECCIONAR CAPÍTULO</strong><small>Omitir intro》</small></span>
+          <span class="chevron">›</span>
+        </button>
+        <button class="menu-button" data-screen="codes">
+          <span class="button-icon">⌘</span><span><strong>CÓDIGO</strong><small>hey! hay más por descubrir...</small></span>
+          <span class="chevron">›</span>
+        </button>
+      </nav>
+    </section>
+
+    <section id="chapters" class="screen">
+      <button class="back-button" data-screen="home">← VOLVER</button>
+      <div class="page-heading">
+        <div class="eyebrow">LA HISTORIA</div>
+        <h2>Seleccionar capítulo</h2>
+        <p>¿Cómo llegamos aquí?</p>
+      </div>
+      <div id="chapter-list" class="chapter-list"></div>
+    </section>
+
+    <section id="chapter" class="screen">
+      <button class="back-button" id="chapter-back">← VOLVER</button>
+      <article class="story-card">
+        <div class="eyebrow" id="chapter-kicker">DÍA 1 · CAPÍTULO 1</div>
+        <h2 id="chapter-title">El comienzo</h2>
+        <div class="story-divider">✦</div>
+        <div id="chapter-body" class="story-body"></div>
+        <div class="story-signature" id="chapter-signature"></div>
+      </article>
+      <div class="bottom-actions">
+        <button class="text-button" id="chapter-back-secondary">← Regresar</button>
+      </div>
+    </section>
+
+    <section id="codes" class="screen">
+      <button class="back-button" data-screen="home">← VOLVER</button>
+      <div class="page-heading">
+        <div class="eyebrow">PEQUEÑOS SECRETOS</div>
+        <h2>Código secreto</h2>
+        <p>Algunas palabras guardan recuerdos.</p>
+      </div>
+      <form id="code-form" class="code-form">
+        <label for="code-input">ESCRIBE TU CÓDIGO</label>
+        <input id="code-input" type="text" placeholder="Ingresa codigo, recibe magia" autocomplete="off" autocapitalize="characters" maxlength="32">
+        <button class="action-button" type="submit">DESCUBRIR</button>
+        <p id="code-error" class="error-message" role="alert"></p>
+      </form>
+    </section>
+
+    <section id="code-result" class="screen">
+      <button class="back-button" data-screen="codes">← VOLVER A CÓDIGOS</button>
+      <article class="memory-card">
+        <div class="memory-date" id="memory-date"></div>
+        <div class="memory-icon" id="memory-icon">✧</div>
+        <h2 id="memory-title"></h2>
+        <div class="story-divider">✦</div>
+        <div id="memory-message" class="story-body"></div>
+        <img id="memory-image" class="memory-image" alt="Ilustración de máscaras de teatro" hidden>
+        <div class="story-signature" id="memory-signature"></div>
+      </article>
+    </section>
+
+
+
+    <section id="secret-letter" class="screen">
+      <button class="back-button" id="secret-back">← VOLVER</button>
+      <article class="memory-card secret-letter-card">
+        <div class="memory-icon">✧</div>
+        <h2>Hola Amoy:</h2>
+        <div class="story-divider">✦</div>
+        <div class="story-body">
+          <p>Se que esto no es la gran cosa, y creame que me gustaria poder hacer mucho mas, pero tengo demaciadas limitantes, pero no quise quedarme de brazos cruzados, usted dijo una vez "No importa el regalo, si es que en ese regalo penso en mi" pues este regalo esta hecho pensado en usted...</p>
+          <p>La amo</p>
+        </div>
+        <div class="story-signature">-att: ELP★/◇SIPRENDISHKA◇</div>
+      </article>
+    </section>
+
+    <footer class="global-footer">CREADO PARA: ALISSON LP.</footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  </main>
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

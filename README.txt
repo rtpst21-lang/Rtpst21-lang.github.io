@@ -7,9 +7,10 @@
 
 ## Editar contenido
 Abre `content.js`:
-- Edita el capítulo 1.
-- Para publicar el capítulo 2, cambia `unlocked: false` a `unlocked: true` y reemplaza sus textos.
-- Para agregar códigos, duplica la estructura de `DUPL` dentro de `codes`.
+- Edita o agrega capítulos dentro de `chapters`.
+- Para publicar un capítulo, cambia `unlocked: false` a `unlocked: true` y reemplaza sus textos.
+- Para agregar códigos de texto, duplica la estructura de un código dentro de `codes`.
+- Los mensajes, títulos, remitentes y firmas normales se actualizan reemplazando únicamente `content.js`.
 
 ## Publicar / actualizar
 Sube los archivos al repositorio de GitHub Pages. Para una actualización normal puedes editar `content.js` y subir el cambio. Si modificas CSS o JavaScript, también sube esos archivos.
@@ -29,3 +30,10 @@ Nota: ALPHA 1 es una web estática. Los códigos son una mecánica narrativa, no
 - La cuenta se calcula desde la hora real y continúa correctamente después de recargar.
 - Los capítulos bloqueados muestran un aviso al tocarlos.
 - El botón ALPHA 1.1 muestra el aviso de actualización.
+
+## Actualización de capítulos y códigos (versión ampliada)
+- Para agregar o editar capítulos y códigos de texto, reemplaza únicamente `content.js`.
+- `content.js` también contiene la configuración de la sopa de letras (`wordSearch`).
+- La lógica visual y el minijuego están en `app.js` y sus estilos en `style.css`; solo necesitan reemplazarse si se modifica el funcionamiento o el diseño, no para agregar mensajes normales.
+- El capítulo 3 usa `chapter-3-background.webp`; conserva este recurso junto a `index.html`.
+- El código MAX entrega FILP con 3–4 palabras y MYLITTLEPRINCESS con 5 o más; con 0–2 permite reiniciar. Se resolvió así el solapamiento del puntaje 4 en las instrucciones originales.

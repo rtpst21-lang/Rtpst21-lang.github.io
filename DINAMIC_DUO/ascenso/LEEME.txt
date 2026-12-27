@@ -1,8 +1,0 @@
-ASCENSO — Del abismo al sol
-
-Abre index.html en un navegador moderno. No necesita conexión.
-Controles PC: A/D o flechas para moverse; espacio/W/flecha arriba para saltar (doble salto); X dash; E arpón; J o F ataque; Esc pausa.
-Móvil: controles táctiles ampliados en pantalla. En orientación vertical, el juego gira para mostrarse en horizontal; los botones de acción usan un único evento táctil/click para evitar dobles pulsaciones y bloqueos. El juego solicita pantalla completa al pulsar JUGAR (el navegador puede requerir permiso).
-El ataque es cuerpo a cuerpo y elimina enemigos cercanos frente al personaje. El arpón apunta automáticamente a anclajes o enemigos. Recoge las cuatro notas para desbloquear la quinta en la cima. Las notas se mantienen intactas.
-Los corazones restauran una vida hasta un máximo de tres. Los puntos de control se activan al aterrizar en las plataformas 12, 24 y 36.
-La música y los efectos comienzan tras pulsar JUGAR y se pueden silenciar con el botón musical.

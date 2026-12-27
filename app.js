@@ -46,6 +46,17 @@ function openChapter(id, returnTo = "home") {
     p.textContent = paragraph;
     body.appendChild(p);
   });
+  if (chapter.id === 4) {
+    const launch = document.createElement("button");
+    launch.type = "button";
+    launch.className = "action-button ascenso-launch";
+    launch.textContent = "JUGAR ASCENSO";
+    launch.addEventListener("click", () => {
+      document.getElementById("ascenso-frame").src = "ascenso/index.html";
+      showScreen("ascenso-game");
+    });
+    body.appendChild(launch);
+  }
   if (chapter.image) {
     const photo = document.createElement("img");
     photo.className = "chapter-photo";
@@ -319,3 +330,20 @@ window.addEventListener("popstate", event => {
 renderChapters();
 history.replaceState({ screen: "home" }, "");
 showScreen("home", true);
+
+
+window.addEventListener("message", event => {
+  const frame = document.getElementById("ascenso-frame");
+  if (event.data !== "ASCENSO_COMPLETADO" || !frame || event.source !== frame.contentWindow) return;
+  frame.src = "about:blank";
+  showScreen("codes");
+  const input = document.getElementById("code-input");
+  document.getElementById("code-error").textContent = "";
+  input.value = "ONEUP4U";
+  input.focus({ preventScroll: true });
+  showToast("¡Ascenso completado! Tu código está listo.", 3200);
+});
+document.getElementById("ascenso-exit").addEventListener("click", () => {
+  document.getElementById("ascenso-frame").src = "about:blank";
+  showScreen("chapter");
+});

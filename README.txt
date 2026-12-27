@@ -37,3 +37,9 @@ Nota: ALPHA 1 es una web estática. Los códigos son una mecánica narrativa, no
 - La lógica visual y el minijuego están en `app.js` y sus estilos en `style.css`; solo necesitan reemplazarse si se modifica el funcionamiento o el diseño, no para agregar mensajes normales.
 - El capítulo 3 usa `chapter-3-background.webp`; conserva este recurso junto a `index.html`.
 - El código MAX entrega FILP con 3–4 palabras y MYLITTLEPRINCESS con 5 o más; con 0–2 permite reiniciar. Se resolvió así el solapamiento del puntaje 4 en las instrucciones originales.
+
+\n## Día 4 — ASCENSO
+- El capítulo del Día 4 incluye el botón JUGAR ASCENSO.
+- El juego está integrado en la carpeta `ascenso/`.
+- Al completar el nivel y confirmar la pantalla final, ASCENSO devuelve a DINAMIC DUO y precarga `ONEUP4U` en el apartado de códigos.
+- El código ONEUP4U contiene el mensaje «Una vida mas por ti».

@@ -35,7 +35,11 @@ window.APP_CONTENT = {
       ],
       signature: "Eternamente\nAtt: ELP★"
     },
-    { id: 4, day: 4, unlocked: false, title: "Día 4", body: ["Este capítulo todavía está esperando su día."], signature: "" },
+    {
+      id: 4, day: 4, unlocked: true, title: "ASCENSO",
+      body: ["Respresentacion de como fue acender por ti"],
+      signature: "Att- ◇SIPRENDISHKA ◇"
+    },
     { id: 5, day: 5, unlocked: false, title: "Día 5", body: ["Este capítulo todavía está esperando su día."], signature: "" },
     { id: 6, day: 6, unlocked: false, title: "Día 6", body: ["Este capítulo todavía está esperando su día."], signature: "" },
     { id: 7, day: 7, unlocked: false, title: "Día 7", body: ["Este capítulo todavía está esperando su día."], signature: "" }
@@ -93,7 +97,15 @@ window.APP_CONTENT = {
       date: "CARTA NUNCA ENTREGADA · JUNIO 2024", icon: "♕", title: "My little princess",
       message: ["Hola Mishel, quería decirle que la amo mucho y que, sobre todo, usted es alguien importante en mi vida. También que no importa qué pase, yo siempre estaré para usted. Usted para mí es como una PRINCESA PEQUEÑA, aunque no me gusta decirlo porque suena raro. De todos modos, muchísimas gracias por ser mi novia; es la mejor persona que conozco y quiero hacerla feliz."],
       sender: "ELP", signatureText: "Att: UTS★ (United Stars)\nAtt real: ELP★"
-    }
+    },
+    "ONEUP4U": {
+      date: "UNA VIDA MÁS", icon: "♡", title: "Una vida mas por ti",
+      message: [
+        "Quisiera tener una vida mas por ti, una vida mas a tu lado que el final no sea el final que que el final me lleve de nuevo a estar a tu lado, como en los videojuegos, una vida mas para seguir intentandolo contigo, una vida mas para disfrutar el camamino aunque sea dificil, una vida mas entre tu y yo.",
+        "\"De todos lo videojuegos que he jugado, de todas las historias que he leido, de todo lo que aprendido, la mejor aventura es estar contigo\""
+      ],
+      sender: "ELP", signatureText: "-att -ELP★"
+    },
   },
   wordSearch: {
     size: 10,

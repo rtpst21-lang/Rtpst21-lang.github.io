@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#68431f">
+  <title>Bebé Osito — Piedra, papel o tijera</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand-mark">✦</div>
+      <div>
+        <p class="eyebrow">UN DUELO MUY TIERNO</p>
+        <h1>Piedra, papel o tijera</h1>
+      </div>
+      <div class="top-flower">♡</div>
+    </header>
+
+    <section class="arena">
+      <div class="round-strip">
+        <span id="roundLabel">RONDA 1 DE 3</span>
+        <span class="round-dots" aria-label="Progreso de rondas"><i class="active"></i><i></i><i></i></span>
+      </div>
+
+      <div class="match-score">
+        <div><small>TUS RONDAS</small><strong id="playerRounds">0</strong></div>
+        <span class="score-heart">♡</span>
+        <div><small>RONDAS DE OSITO</small><strong id="bearRounds">0</strong></div>
+      </div>
+
+      <div class="scoreboard">
+        <div class="score-side"><span class="score-name">TÚ</span><strong id="playerScore">0</strong></div>
+        <div class="score-divider">✦</div>
+        <div class="score-side"><span class="score-name">OSITO</span><strong id="bearScore">0</strong></div>
+      </div>
+
+      <div class="bear-stage">
+        <div class="sparkle sparkle-one">✧</div>
+        <div class="sparkle sparkle-two">✦</div>
+        <div class="speech-bubble" id="speechBubble" role="status" aria-live="polite">
+          ¡Holiii, bebé! ¿Listo para jugar conmigo? ♡
+        </div>
+        <div class="bear" id="bear" aria-label="Osito tierno">
+          <svg viewBox="0 0 240 250" role="img" aria-label="Un osito café muy tierno">
+            <ellipse cx="120" cy="232" rx="78" ry="12" fill="#5a381d" opacity=".16"/>
+            <circle cx="67" cy="48" r="34" fill="#a96c3c"/>
+            <circle cx="173" cy="48" r="34" fill="#a96c3c"/>
+            <circle cx="67" cy="48" r="18" fill="#e9b18a"/>
+            <circle cx="173" cy="48" r="18" fill="#e9b18a"/>
+            <ellipse cx="120" cy="137" rx="79" ry="83" fill="#b87945"/>
+            <ellipse cx="120" cy="151" rx="48" ry="55" fill="#e9bd91"/>
+            <circle cx="120" cy="91" r="77" fill="#bd804c"/>
+            <ellipse cx="120" cy="119" rx="47" ry="37" fill="#f0c69e"/>
+            <ellipse cx="91" cy="91" rx="6" ry="8" fill="#3d251b"/>
+            <ellipse cx="149" cy="91" rx="6" ry="8" fill="#3d251b"/>
+            <ellipse cx="120" cy="111" rx="10" ry="7" fill="#513024"/>
+            <path d="M111 121 Q120 132 129 121" fill="none" stroke="#75442d" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="78" cy="111" rx="12" ry="7" fill="#ed8e88" opacity=".75"/>
+            <ellipse cx="162" cy="111" rx="12" ry="7" fill="#ed8e88" opacity=".75"/>
+            <path d="M105 157 Q120 147 135 157 L145 184 Q120 199 95 184Z" fill="#f7dfbd"/>
+            <path d="M91 38 Q120 22 149 38" fill="none" stroke="#d99b68" stroke-width="7" stroke-linecap="round" opacity=".7"/>
+            <ellipse cx="51" cy="171" rx="24" ry="34" transform="rotate(-24 51 171)" fill="#b87945"/>
+            <ellipse cx="189" cy="171" rx="24" ry="34" transform="rotate(24 189 171)" fill="#b87945"/>
+            <ellipse cx="86" cy="211" rx="31" ry="19" fill="#a96c3c"/>
+            <ellipse cx="154" cy="211" rx="31" ry="19" fill="#a96c3c"/>
+            <ellipse cx="86" cy="213" rx="17" ry="9" fill="#e9bd91"/>
+            <ellipse cx="154" cy="213" rx="17" ry="9" fill="#e9bd91"/>
+          </svg>
+        </div>
+        <div class="bear-name">BEBÉ OSITO <span>♡</span></div>
+      </div>
+
+      <div class="battle-result" id="battleResult">Elige tu jugada, pequeñín.</div>
+      <div class="hands-row">
+        <div class="hand-card"><span class="hand-label">TU JUGADA</span><div id="playerHand" class="hand-icon">?</div></div>
+        <div class="versus">VS</div>
+        <div class="hand-card"><span class="hand-label">OSITO ELIGIÓ</span><div id="bearHand" class="hand-icon">?</div></div>
+      </div>
+
+      <div class="choices-label">ESCOGE TU PODER MÁGICO</div>
+      <div class="choices">
+        <button class="choice" data-move="rock" aria-label="Piedra"><span class="choice-emoji">🪨</span><span>Piedra</span></button>
+        <button class="choice" data-move="paper" aria-label="Papel"><span class="choice-emoji">📜</span><span>Papel</span></button>
+        <button class="choice" data-move="scissors" aria-label="Tijera"><span class="choice-emoji">✂️</span><span>Tijera</span></button>
+      </div>
+
+      <div class="power-row">
+        <div class="power-copy"><strong>🍯 Miel mágica</strong><small id="powerStatus">Disponible: salva una derrota por ronda.</small></div>
+        <button id="honeyButton" class="honey-button">Usar miel</button>
+      </div>
+      <div class="streak-wrap">
+        <div class="streak-head"><span>RACHA DE VICTORIAS</span><strong id="streakCount">0 / 3</strong></div>
+        <div class="streak-track"><div id="streakFill"></div></div>
+        <small id="streakMessage">¡Consigue 3 seguidas para una celebración especial!</small>
+      </div>
+      <p class="hint" id="hint">Cada ronda: gana 2 jugadas. Si quedan 1–1, la tercera decide.</p>
+    </section>
+    <footer><span>Hecho con miel, magia y mucho cariño</span><span>✦ ♡ ✦</span></footer>
+  </main>
+
+  <div class="countdown hidden" id="countdown" aria-hidden="true">3</div>
+
+  <div class="modal-backdrop hidden" id="modal">
+    <section class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-stars">✧ ♡ ✧</div>
+      <h2 id="modalTitle">¡Ronda completada!</h2>
+      <p id="modalText"></p>
+      <button class="main-button" id="modalButton">Continuar ♡</button>
+    </section>
+  </div>
+
+  <div class="ending hidden" id="ending">
+    <div class="ending-inner">
+      <p>UN MENSAJITO DE BEBÉ OSITO ♡</p>
+      <img src="final.png" alt="Pergamino final con el mensaje BUBU WIWIWI Bebeochito">
+      <button class="main-button" id="playAgain">Volver a jugar ♡</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -40,7 +40,14 @@ window.APP_CONTENT = {
       body: ["Respresentacion de como fue acender por ti"],
       signature: "Att- ◇SIPRENDISHKA ◇"
     },
-    { id: 5, day: 5, unlocked: false, title: "Día 5", body: ["Este capítulo todavía está esperando su día."], signature: "" },
+    {
+      id: 5, day: 5, unlocked: true, title: "Ozidaymas",
+      body: [
+        "Que curiosa nuestra historia, desconocidos, amigos novios y algo mas, la amo, como amo la luz de la luna, el resplandor del sol, el aire frio en invierno o la calides de verano, usted es aquello que amo apesar de todo, de todos, doy gracias a dios por haberla conocido, y suplico mas años de vida para vivirlos con usted.",
+        "La amo, la amo como a nada, y seguire el camino por usted por dios y por mi, por la fuerza que me da el, y la motivación de tenerla a usted."
+      ],
+      signature: "Att: ELP★"
+    },
     { id: 6, day: 6, unlocked: false, title: "Día 6", body: ["Este capítulo todavía está esperando su día."], signature: "" },
     { id: 7, day: 7, unlocked: false, title: "Día 7", body: ["Este capítulo todavía está esperando su día."], signature: "" }
   ],
@@ -79,6 +86,28 @@ window.APP_CONTENT = {
       date: "UN NOMBRE SIN SENTIDO, PERO NUESTRO", icon: "◇", title: "SIPRENDISHKA",
       message: ["Te preguntarás, amor, por qué utilizo ese nombre sin sentido siendo igualmente Eduardo. Siprendishka nace al igual que nuestro amor: de ese amor que no tiene sentido, que no necesita romanticismo sino ser juguetón. Porque contigo puedo ser realmente como quiero, sin importar qué tan tonto me vea. Eres aquello que amo y me hace ser la versión más infantil de mí. Así que wawawawa, muaki muaki lamñ."],
       sender: "SIPRENDISHKA", signatureText: "Att: ◇SIPRENDISHKA◇"
+    },
+    "BUBU": {
+      date: "BITÁCORA DE UN NO OSITO", icon: "◇", title: "bitácora de un NO osito",
+      message: [
+        "Hey hey, aqui Eduardo. alisson me dijo que era su osito... lo dira porque soy gordito, porque soy pequeño o por bonito... no lo se pero yo solo se que NO SOY UN OSITO. nada me haria cambiar de opinión.",
+        "Supongo..."
+      ],
+      sender: "SIPRENDISHKA", signatureText: "Att:◇SIPRENDISHKA◇"
+    },
+    "WIWIWI": {
+      date: "BITÁCORA DE UN CASI OSITO", icon: "◇", title: "bitácora de un casi osito",
+      message: [
+        "Hoy mi niña bella me siguio diciendo osito, pero no me irrito, es mas queria que te siguiera tratando bonito, y si no me trataba bonito decia wiwiwi poke ella queye bebe osito y bebe ochito caprichoso, asi que wiwiwi queyo amoy si eya queye un osito MHP"
+      ],
+      sender: "SIPRENDISHKA", signatureText: "Att:◇SIPRENDISHKA◇"
+    },
+    "BEBEOCHITO": {
+      date: "BITÁCORA DE UN OSITO", icon: "◇", title: "bitácora de un osito",
+      message: [
+        "Wiiiii mami me tiata muy bien, y yio que choy un bebe ochito me hashe muy feyiz, yo choyo queyo caiño de mami poke poke eya e mi mami y yo chu bebe ochito bebe ochito feli wiiii wiiii wiiiii wiiiii... ahoya le pediye a mami mas amor."
+      ],
+      sender: "SIPRENDISHKA", signatureText: "Att:◇SIPRENDISHKA◇"
     },
     "MAX": {
       date: "UN RETO PARA MI NIÑA", icon: "✦", title: "JUEGOO", type: "wordsearch",

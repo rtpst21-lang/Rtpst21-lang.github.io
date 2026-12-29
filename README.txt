@@ -43,3 +43,11 @@ Nota: ALPHA 1 es una web estática. Los códigos son una mecánica narrativa, no
 - El juego está integrado en la carpeta `ascenso/`.
 - Al completar el nivel y confirmar la pantalla final, ASCENSO devuelve a DINAMIC DUO y precarga `ONEUP4U` en el apartado de códigos.
 - El código ONEUP4U contiene el mensaje «Una vida mas por ti».
+
+
+## Actualización — Día 4, códigos y Día 5
+- El Día 4 conserva el botón JUGAR ASCENSO y ahora incluye JUGAR PIEDRA, PAPEL O TIJERA CON OSITO.
+- El juego de Osito está en `osito/` y se abre dentro de DINAMIC DUO. Conserva todos sus archivos, incluida `osito/final.png`.
+- Se agregaron los códigos BUBU, WIWIWI y BEBEOCHITO, todos firmados por ◇SIPRENDISHKA◇.
+- Se publicó el Día 5: Ozidaymas, firmado por ELP★.
+- Para publicar en GitHub Pages, sube la carpeta completa manteniendo las rutas y nombres.

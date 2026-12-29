@@ -56,6 +56,16 @@ function openChapter(id, returnTo = "home") {
       showScreen("ascenso-game");
     });
     body.appendChild(launch);
+
+    const ositoLaunch = document.createElement("button");
+    ositoLaunch.type = "button";
+    ositoLaunch.className = "action-button osito-launch";
+    ositoLaunch.textContent = "JUGAR PIEDRA, PAPEL O TIJERA CON OSITO ♡";
+    ositoLaunch.addEventListener("click", () => {
+      document.getElementById("osito-frame").src = "osito/index.html";
+      showScreen("osito-game");
+    });
+    body.appendChild(ositoLaunch);
   }
   if (chapter.image) {
     const photo = document.createElement("img");
@@ -345,5 +355,9 @@ window.addEventListener("message", event => {
 });
 document.getElementById("ascenso-exit").addEventListener("click", () => {
   document.getElementById("ascenso-frame").src = "about:blank";
+  showScreen("chapter");
+});
+document.getElementById("osito-exit").addEventListener("click", () => {
+  document.getElementById("osito-frame").src = "about:blank";
   showScreen("chapter");
 });

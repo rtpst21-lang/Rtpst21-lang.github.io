@@ -56,7 +56,8 @@ function openChapter(id, returnTo = "home") {
       showScreen("ascenso-game");
     });
     body.appendChild(launch);
-
+  }
+  if (chapter.id === 5) {
     const ositoLaunch = document.createElement("button");
     ositoLaunch.type = "button";
     ositoLaunch.className = "action-button osito-launch";

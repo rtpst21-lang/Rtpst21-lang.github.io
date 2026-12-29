@@ -41,14 +41,21 @@ window.APP_CONTENT = {
       signature: "Att- ◇SIPRENDISHKA ◇"
     },
     {
-      id: 5, day: 5, unlocked: true, title: "Ozidaymas",
+      id: 5, day: 5, unlocked: true, title: "BEBÉ OSITO",
+      body: [
+        "Hoy toca un jueguito con alguien que insiste en que NO es un osito... aunque sus patitas, sus frases y su ternura digan lo contrario.",
+        "¿Podrás vencer a Bebé Osito en piedra, papel o tijera? ¡Que comience el duelo!"
+      ],
+      signature: "Att: ◇SIPRENDISHKA◇"
+    },
+    {
+      id: 6, day: 6, unlocked: true, title: "Ozidaymas",
       body: [
         "Que curiosa nuestra historia, desconocidos, amigos novios y algo mas, la amo, como amo la luz de la luna, el resplandor del sol, el aire frio en invierno o la calides de verano, usted es aquello que amo apesar de todo, de todos, doy gracias a dios por haberla conocido, y suplico mas años de vida para vivirlos con usted.",
         "La amo, la amo como a nada, y seguire el camino por usted por dios y por mi, por la fuerza que me da el, y la motivación de tenerla a usted."
       ],
       signature: "Att: ELP★"
     },
-    { id: 6, day: 6, unlocked: false, title: "Día 6", body: ["Este capítulo todavía está esperando su día."], signature: "" },
     { id: 7, day: 7, unlocked: false, title: "Día 7", body: ["Este capítulo todavía está esperando su día."], signature: "" }
   ],
   codes: {

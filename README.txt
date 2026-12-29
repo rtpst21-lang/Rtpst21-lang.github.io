@@ -46,7 +46,9 @@ Nota: ALPHA 1 es una web estática. Los códigos son una mecánica narrativa, no
 
 
 ## Actualización — Día 4, códigos y Día 5
-- El Día 4 conserva el botón JUGAR ASCENSO y ahora incluye JUGAR PIEDRA, PAPEL O TIJERA CON OSITO.
+- El Día 4 conserva únicamente el botón JUGAR ASCENSO.
+- El Día 5 contiene el juego JUGAR PIEDRA, PAPEL O TIJERA CON OSITO.
+- El Día 6 contiene el capítulo Ozidaymas.
 - El juego de Osito está en `osito/` y se abre dentro de DINAMIC DUO. Conserva todos sus archivos, incluida `osito/final.png`.
 - Se agregaron los códigos BUBU, WIWIWI y BEBEOCHITO, todos firmados por ◇SIPRENDISHKA◇.
 - Se publicó el Día 5: Ozidaymas, firmado por ELP★.

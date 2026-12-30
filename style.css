@@ -289,10 +289,32 @@ body.chapter-three-active .text-button { color: #ffe1ef; text-shadow: 0 1px 8px 
 #ascenso-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#080b19}
 .ascenso-exit{position:absolute;z-index:1002;top:max(8px,env(safe-area-inset-top));left:8px;padding:9px 13px;border:1px solid #ffffff66;border-radius:12px;background:#171d32dd;color:#fff;font-weight:800}
 
-
-/* Integración de Piedra, papel o tijera con Bebé Osito en el Día 4 */
-.osito-launch{display:block;margin:12px auto 18px;min-width:min(300px,100%);min-height:58px;font-size:.96rem;letter-spacing:.035em}
-.osito-game-screen{position:fixed!important;inset:0;z-index:1001;width:100%;height:100dvh;max-width:none!important;margin:0!important;padding:0!important;background:#5b391e;overflow:hidden}
-.osito-game-screen.active{display:block!important}
-#osito-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#5b391e}
-.osito-exit{position:absolute;z-index:1002;top:max(8px,env(safe-area-inset-top));left:8px;padding:9px 13px;border:1px solid #ffffff66;border-radius:12px;background:#4c2d19dd;color:#fff7df;font-weight:800}
+/* GLOBAL CORRUPTION MODE */
+body { background:#020204 !important; color:#f5eaf0; }
+body::before { opacity:.12 !important; background:linear-gradient(180deg,#030206aa,#080008dd) !important; }
+.eye-wallpaper { position:fixed; inset:0; z-index:0; display:grid; place-items:center; overflow:hidden; background:radial-gradient(ellipse,#25000c 0%,#090308 48%,#010102 100%); pointer-events:none; }
+.eye-orbit { position:absolute; width:min(105vw,760px); aspect-ratio:1.8; border-radius:50%; background:linear-gradient(180deg,#f5dfe5,#5b1b2e 48%,#16050c); clip-path:polygon(0 50%,12% 23%,30% 7%,50% 0,70% 7%,88% 23%,100% 50%,88% 77%,70% 93%,50% 100%,30% 93%,12% 77%); box-shadow:0 0 65px #ff003c88; animation:eyeFlicker 5s infinite,eyeJitter 3s infinite; }
+.eye-iris { position:absolute; width:39%; aspect-ratio:1; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:50%; background:repeating-conic-gradient(#ff174b 0 4deg,#26000a 5deg 9deg,#ff8299 10deg 12deg); border:12px solid #31000e; box-shadow:0 0 38px #ff003c; }
+.eye-pupil { position:absolute; inset:24%; border-radius:50%; background:#020103; box-shadow:0 0 20px #000; }
+.eye-pupil:after { content:""; position:absolute; width:18%; height:18%; top:18%; left:22%; border-radius:50%; background:#fff; box-shadow:0 0 15px white; }
+.eye-scan,.eye-noise { position:absolute; inset:0; opacity:.35; background:repeating-linear-gradient(0deg,transparent 0 3px,#ff003c25 4px); }
+.eye-noise { opacity:.14; background:repeating-linear-gradient(90deg,transparent 0 30px,#00eaff55 31px 32px); animation:noiseShift .12s steps(2) infinite; }
+.app-shell { position:relative; z-index:1; background:#0502079c !important; backdrop-filter:blur(1px); }
+.screen,.topbar,.global-footer,.countdown-panel { text-shadow:0 0 8px #ff174b; }
+.corrupted { color:#ff315e !important; text-shadow:2px 0 #00eaff,-2px 0 #ff003c,0 0 18px #ff003c; animation:textCorrupt 1.8s infinite steps(2); }
+.menu-button,.chapter-row,.code-form,.story-card,.memory-card { border:1px solid #ff174b !important; background:linear-gradient(120deg,#10030be8,#050308e8) !important; box-shadow:0 0 14px #ff003c33,inset 0 0 15px #ff003c12; }
+.countdown-panel { position:relative; z-index:2; margin-top:26px; padding:14px 8px; text-align:center; border-block:1px solid #ff174b; background:#070207d9; }
+.countdown-label,.countdown-sub { color:#ff7895; font-size:9px; letter-spacing:3px; }
+.countdown-value { color:#fff; font:700 clamp(30px,9vw,48px)/1.3 monospace; letter-spacing:5px; text-shadow:0 0 8px #ff003c,3px 0 #00eaff,-3px 0 #ff003c; }
+.corrupt-file { padding:28px 12px; color:#ff315e; border:1px dashed #ff174b; background:#080208dd; text-align:center; font:700 12px/2 monospace; letter-spacing:2px; animation:blinkCorrupt 1s infinite; }
+.fatal-screen { min-height:65vh; display:none; text-align:center; align-content:center; padding:35px 10px; color:#ffb4c4; }
+.fatal-screen.active { display:block; }
+.fatal-code,.error-log { color:#ff5278; font:11px/2 monospace; letter-spacing:2px; }
+.fatal-symbol { font-size:clamp(70px,22vw,130px); color:#ff174b; text-shadow:0 0 30px #ff003c; animation:eyeJitter .4s infinite; }
+.fatal-screen h2 { overflow-wrap:anywhere; font-size:clamp(20px,6vw,32px); }
+.fatal-screen p { font:11px/1.8 monospace; }
+@keyframes eyeFlicker { 0%,94%,100%{filter:none} 95%{filter:contrast(3) hue-rotate(90deg)} 97%{filter:blur(3px)} }
+@keyframes eyeJitter { 0%,100%{transform:translate(0)} 25%{transform:translate(3px,-2px)} 50%{transform:translate(-4px,2px)} 75%{transform:translate(2px,1px)} }
+@keyframes textCorrupt { 0%,90%,100%{transform:translate(0);clip-path:none} 92%{transform:translate(3px,-1px);clip-path:inset(20% 0 50%)} 95%{transform:translate(-3px,1px);clip-path:inset(60% 0 10%)} }
+@keyframes noiseShift { from{transform:translateX(-4px)} to{transform:translateX(4px)} }
+@keyframes blinkCorrupt { 0%,90%,100%{opacity:1} 92%,96%{opacity:.45} }

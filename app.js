@@ -11,7 +11,23 @@ function showScreen(id, fromPop = false) {
 }
 
 function renderChapters() {
-  document.getElementById("chapter-list").innerHTML = '<div class="corrupt-file">▓▓▓ ARCHIVE_DAMAGED ▓▓▓<br>0x000000 // DATA LOST<br><span>CHAPTER INDEX: NULL</span></div>';
+  const list = document.getElementById("chapter-list");
+  list.innerHTML = "";
+  APP_CONTENT.chapters.forEach(chapter => {
+    const button = document.createElement("button");
+    button.className = "chapter-row" + (chapter.unlocked ? "" : " locked");
+    button.type = "button";
+    button.setAttribute("aria-disabled", String(!chapter.unlocked));
+    button.innerHTML = `
+      <span class="chapter-number">${chapter.id}</span>
+      <span class="chapter-info"><strong>Capítulo ${chapter.id} · Día ${chapter.day}</strong><small>${chapter.unlocked ? chapter.title : "Todavía no disponible"}</small></span>
+      <span class="status">${chapter.unlocked ? "ABIERTO" : "🔒"}</span>`;
+    button.addEventListener("click", () => {
+      if (chapter.unlocked) openChapter(chapter.id, "chapters");
+      else showToast("Calmaaaa, aún debes esperar amor...");
+    });
+    list.appendChild(button);
+  });
 }
 
 function openChapter(id, returnTo = "home") {
@@ -41,6 +57,17 @@ function openChapter(id, returnTo = "home") {
     });
     body.appendChild(launch);
   }
+  if (chapter.id === 5) {
+    const ositoLaunch = document.createElement("button");
+    ositoLaunch.type = "button";
+    ositoLaunch.className = "action-button osito-launch";
+    ositoLaunch.textContent = "JUGAR PIEDRA, PAPEL O TIJERA CON OSITO ♡";
+    ositoLaunch.addEventListener("click", () => {
+      document.getElementById("osito-frame").src = "osito/index.html";
+      showScreen("osito-game");
+    });
+    body.appendChild(ositoLaunch);
+  }
   if (chapter.image) {
     const photo = document.createElement("img");
     photo.className = "chapter-photo";
@@ -55,9 +82,42 @@ function openChapter(id, returnTo = "home") {
 }
 
 function showCodeResult(code) {
-  document.getElementById("fatal-error").dataset.attempt = code || "EMPTY";
-  showScreen("fatal-error");
-  return false;
+  if (code === "REPARAR") {
+    document.body.classList.add("partial-repair");
+    showToast("REPARACIÓN PARCIAL COMPLETADA · 50% BASE / 50% GLITCH");
+    return "repaired";
+  }
+  const item = APP_CONTENT.codes[code];
+  if (!item) return false;
+  document.getElementById("memory-date").textContent = item.date || "";
+  document.getElementById("memory-icon").textContent = item.icon || "✧";
+  document.getElementById("memory-title").textContent = item.title || "Un mensaje para ti";
+  const message = document.getElementById("memory-message");
+  message.replaceChildren();
+  (item.message || []).forEach((paragraph, index) => {
+    const p = document.createElement("p");
+    p.textContent = paragraph;
+    const style = item.messageStyles && item.messageStyles[index];
+    if (style) p.classList.add(style);
+    else if (item.sender === "ELP") p.classList.add("elp-message");
+    else if (item.sender === "SIPRENDISHKA") p.classList.add("siprendishka-message");
+    message.appendChild(p);
+  });
+  if (item.type === "wordsearch") createWordSearch(message);
+  const signature = item.signatureText || (item.sender === "ELP" ? "-ELP★" : item.sender === "SIPRENDISHKA" ? "-◇SIPRENDISHKA◇" : "");
+  const signatureNode = document.getElementById("memory-signature");
+  signatureNode.textContent = signature;
+  signatureNode.className = item.sender === "ELP" ? "signature-elp" : item.sender === "SIPRENDISHKA" ? "signature-siprendishka" : item.sender === "MIXED" ? "signature-mixed" : "";
+  const memoryImage = document.getElementById("memory-image");
+  if (item.image) {
+    memoryImage.src = item.image;
+    memoryImage.hidden = false;
+  } else {
+    memoryImage.removeAttribute("src");
+    memoryImage.hidden = true;
+  }
+  showScreen("code-result");
+  return true;
 }
 
 let wordGameTimer = null;
@@ -204,7 +264,7 @@ document.querySelectorAll("[data-screen]").forEach(button => {
   button.addEventListener("click", () => showScreen(button.dataset.screen));
 });
 document.querySelectorAll("[data-go='chapter']").forEach(button => {
-  button.addEventListener("click", () => showScreen("fatal-error"));
+  button.addEventListener("click", () => openChapter(Number(button.dataset.chapter), "home"));
 });
 function goBackInApp(fallback = "home") {
   if (history.state?.screen && history.state.screen !== "home") history.back();
@@ -255,13 +315,23 @@ document.getElementById("secret-back").addEventListener("click", () => {
 document.getElementById("code-form").addEventListener("submit", event => {
   event.preventDefault();
   const code = document.getElementById("code-input").value.trim().toUpperCase();
+  const error = document.getElementById("code-error");
+  if (!code) {
+    error.textContent = "Escribe un código primero.";
+    return;
+  }
+  const result = showCodeResult(code);
+  if (result === "repaired") {
+    error.textContent = "";
+    document.getElementById("code-input").value = "";
+    return;
+  }
+  if (!result) {
+    error.textContent = "Ese código todavía no tiene un recuerdo asociado.";
+    return;
+  }
+  error.textContent = "";
   document.getElementById("code-input").value = "";
-  document.getElementById("fatal-error").dataset.attempt = code || "EMPTY";
-  showScreen("fatal-error");
-});
-document.getElementById("error-return").addEventListener("click", () => {
-  document.getElementById("code-input").value = "";
-  showScreen("home");
 });
 
 // Botón Atrás de Android/navegador: cada pantalla secundaria vuelve a su origen.
@@ -299,7 +369,12 @@ document.getElementById("ascenso-exit").addEventListener("click", () => {
   document.getElementById("ascenso-frame").src = "about:blank";
   showScreen("chapter");
 });
+document.getElementById("osito-exit").addEventListener("click", () => {
+  document.getElementById("osito-frame").src = "about:blank";
+  showScreen("chapter");
+});
 
+// Cuenta regresiva diaria en la zona horaria de Guatemala.
 function updateMidnightCountdown() {
   const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {timeZone:"America/Guatemala",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date()).filter(p=>p.type!=="literal").map(p=>[p.type,Number(p.value)]));
   const target = Date.UTC(parts.year,parts.month-1,parts.day+1,6,0,0);

@@ -330,3 +330,15 @@ body::before { opacity:.12 !important; background:linear-gradient(180deg,#030206
 @keyframes noiseShift { from{transform:translateX(-4px)} to{transform:translateX(4px)} }
 @keyframes blinkCorrupt { 0%,90%,100%{opacity:1} 92%,96%{opacity:.45} }
 \n
+/* FIX DE INTERACCIÓN Y OJO HORIZONTAL */
+.eye-wallpaper { pointer-events:none !important; z-index:0 !important; }
+.eye-orbit {
+  width:min(92vw,760px) !important;
+  height:auto !important;
+  aspect-ratio:1.8 / 1 !important;
+  max-height:58vh;
+  transform:none !important;
+}
+.eye-iris { width:39% !important; aspect-ratio:1 / 1 !important; }
+.app-shell { position:relative !important; z-index:2 !important; }
+.app-shell button, .app-shell input, .app-shell a, .app-shell form { position:relative; z-index:3; pointer-events:auto !important; }

@@ -342,3 +342,7 @@ body::before { opacity:.12 !important; background:linear-gradient(180deg,#030206
 .eye-iris { width:39% !important; aspect-ratio:1 / 1 !important; }
 .app-shell { position:relative !important; z-index:2 !important; }
 .app-shell button, .app-shell input, .app-shell a, .app-shell form { position:relative; z-index:3; pointer-events:auto !important; }
+
+
+/* Día 8 — acceso al recuerdo en video */
+.video-launch { display:block; margin:26px auto 12px; min-height:58px; max-width:360px; }

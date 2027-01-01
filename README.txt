@@ -54,3 +54,9 @@ Nota: ALPHA 1 es una web estática. Los códigos son una mecánica narrativa, no
 - Se publicó el Día 5: Ozidaymas, firmado por ELP★.
 - Para publicar en GitHub Pages, sube la carpeta completa manteniendo las rutas y nombres.
 \n\n## REPARACIÓN PARCIAL — REPARAR\n- DINAMIC DUO GLITCH toma como base funcional DINAMIC DUO CORREGIDO DÍA 5 Y DÍA 6.\n- El código REPARAR activa el modo de reparación parcial: 50% estética base y 50% corrupción GLITCH.\n- El código NULL abre el recuerdo «Que esta ocurriendo?» y su conversación mental, con cierre OZIDAYMAS.\n- Se restauraron capítulos, códigos, juego de Osito y navegación de la versión corregida.\n
+
+## Día 8 — video especial
+- El Día 8 está desbloqueado e incluye el botón VER NUESTRO VIDEO.
+- El botón abre el reproductor de Google Drive en una pestaña nueva.
+- El video permanece alojado en Drive; no aumenta el tamaño del ZIP.
+- El archivo de Drive debe estar compartido como «Cualquier persona con el enlace».

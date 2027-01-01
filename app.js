@@ -57,6 +57,16 @@ function openChapter(id, returnTo = "home") {
     });
     body.appendChild(launch);
   }
+  if (chapter.id === 8) {
+    const videoLaunch = document.createElement("button");
+    videoLaunch.type = "button";
+    videoLaunch.className = "action-button video-launch";
+    videoLaunch.textContent = "▶ VER NUESTRO VIDEO ♡";
+    videoLaunch.addEventListener("click", () => {
+      window.open("https://drive.google.com/file/d/1vzI-gnbn5uYXIWQw_KC0QiryyZR2E5c2/preview", "_blank", "noopener");
+    });
+    body.appendChild(videoLaunch);
+  }
   if (chapter.id === 5) {
     const ositoLaunch = document.createElement("button");
     ositoLaunch.type = "button";

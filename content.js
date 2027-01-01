@@ -56,7 +56,12 @@ window.APP_CONTENT = {
       ],
       signature: "Att: ELP★"
     },
-    { id: 7, day: 7, unlocked: false, title: "Día 7", body: ["Este capítulo todavía está esperando su día."], signature: "" }
+    { id: 7, day: 7, unlocked: false, title: "Día 7", body: ["Este capítulo todavía está esperando su día."], signature: "" },
+    {
+      id: 8, day: 8, unlocked: true, title: "UN VIDEO PARA TI",
+      body: ["Hay cosas que merecen verse y no solo leerse. Preparé este pequeño recuerdo para ti..."],
+      signature: "Con todo mi amor · ELP★"
+    }
   ],
   codes: {
     "NULL": {
